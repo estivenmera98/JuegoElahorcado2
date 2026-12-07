@@ -41,6 +41,9 @@ def mostrar_estado(partida):
 
 def jugar_partida(palabra):
     partida = Partida(palabra)
+    print("\n=== Inicio de juego ===")
+    print(f"Adivina la palabra. Tienes {partida.vidas} vidas.")
+
     # El turno se repite hasta descubrir la palabra o agotar las vidas.
     while not partida.terminada:
         mostrar_estado(partida)
@@ -52,6 +55,7 @@ def jugar_partida(palabra):
         print("¡Ganaste!")
     else:
         print(f"Perdiste. La palabra era {partida.palabra}.")
+    print("=== Fin de juego ===")
 
 
 def quiere_repetir():
@@ -64,7 +68,6 @@ def quiere_repetir():
 
 def main():
     print("Juego del Ahorcado")
-    print(f"Adivina la palabra. Tienes {VIDAS_INICIALES} vidas.")
     try:
         while True:
             jugar_partida(choice(PALABRAS))
